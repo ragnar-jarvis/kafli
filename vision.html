@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="is">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e6e2d6">
+  <title>Vision board · Kafli 2027</title>
+  <meta name="claude:search" content="Vision board fyrir árið 2027: myndasíða með tíu myndum sem tákna markmið og drauma ársins. Hlýir litir og myndir í rist. Hluti af dagbókinni Kafli.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kafli">
+<script src="vefstilling.js"></script>
+<script src="sync.js"></script>
+<script src="theme.js"></script>
+    <link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png">
+  <link rel="apple-touch-icon" href="app-icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="mitt.js"></script>
+  <script defer src="vision.js"></script>
+</head>
+<body class="vision-body">
+  <header class="mast">
+    <a class="brand" href="index.html"><span class="kafli-brand"><span class="kafli-word">KAFLI</span><span class="kafli-year"><i aria-hidden="true"></i>2027<i aria-hidden="true"></i></span></span></a>
+    <a class="pill nav-link" href="index.html">Dagbók og markmið</a>
+  </header>
+  <main class="vision-gallery" aria-labelledby="galleryTitle">
+    <h1 id="galleryTitle">Vision board <em>2027</em><span>.</span></h1>
+    <p class="vision-hint" id="visionHint" hidden></p>
+    <div class="vision-mosaic"></div>
+  </main>
+  <dialog class="photo-viewer" aria-label="Myndir á vision boardinu">
+    <img id="largePhoto" alt="">
+    <div class="photo-controls">
+      <button class="round" type="button" id="previousPhoto" aria-label="Fyrri mynd">‹</button>
+      <span class="photo-count" id="photoCount" aria-live="polite"></span>
+      <button class="round" type="button" id="nextPhoto" aria-label="Næsta mynd">›</button>
+    </div>
+    <button class="pill danger photo-remove" type="button" id="removePhoto" hidden>Fjarlægja mynd</button>
+    <button class="round photo-close" type="button" id="closePhoto" aria-label="Loka mynd" autofocus>×</button>
+  </dialog>
+  <input id="boardFiles" type="file" accept="image/*" multiple hidden>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e6e2d6">
+<title>Kafli 2027 · Dagbók</title>
+<meta name="claude:search" content="Kafli 2027: persónuleg dagbók og vision board fyrir árið 2027 með markmiðum, daglegum verkefnum, tveimur litlum skrefum á dag, bókarframvindu og sunnudags check-in. Hlýir sandlitir með myndaklippi. Líkist skipulagsbók eða bullet journal.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kafli">
+<script src="vefstilling.js"></script>
+<script src="sync.js"></script>
+<script src="theme.js"></script>
+<link rel="icon" type="image/png" sizes="192x192" href="app-icon-192.png">
+<link rel="apple-touch-icon" href="app-icon-192.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vidbot-v2.css">
+<link rel="stylesheet" href="sidur.css">
+<script defer src="mitt.js"></script>
+<script defer src="app-v2.js"></script>
+<script defer src="vidbot-v2.js"></script>
+<script defer src="sidur.js"></script>
+</head>
+<body class="journal-body">
+<header class="mast"><div class="brand"><span class="kafli-brand"><span class="kafli-word">KAFLI</span><span class="kafli-year"><i aria-hidden="true"></i>2027<i aria-hidden="true"></i></span></span></div>
+    <div class="mast-actions"><button class="pill nav-link" id="backupOpen" type="button" hidden>Afrit</button><a class="pill nav-link" href="vision.html">Vision board 2027</a></div>
+</header>
+<nav class="mobile" aria-label="Síður dagbókarinnar"><button id="showVision" aria-pressed="false">Markmið</button><button id="showDay" aria-pressed="true">Dagbók</button></nav>
+<main class="spread" data-page="day">
+<section class="page vision" aria-labelledby="visionHeading">
+  <header class="vision-head"><p class="eyebrow">MYNDIR & MARKMIÐ</p><h1 id="visionHeading">Kafli <em>2027</em><span>.</span></h1></header>
+  <a class="collage" href="vision.html" aria-label="Opna allar tíu myndirnar á vision boardinu"></a>
+  <div class="section-bar"><h2 class="goals-heading">Markmið 2027</h2><button class="pill compact-add text-add" id="addGoal" type="button">+ Markmið</button></div>
+  <ul id="goals" class="goals"></ul>
+  <section class="book" id="book" aria-labelledby="bookHeading">
+    <div class="section-bar"><h2 class="goals-heading" id="bookHeading">Bókin mín</h2><button class="pill compact-add text-add" id="bookEdit" type="button">Uppfæra</button></div>
+    <p class="book-title" id="bookTitle"></p>
+    <div class="book-meter" aria-hidden="true"><span id="bookFill"></span><i id="bookMin"></i></div>
+    <p class="book-words" id="bookWords"></p>
+    <p class="book-deadline" id="bookDeadline"></p>
+    <p class="book-sub">Kaflar <span id="bookChapterCount"></span></p>
+    <div class="chapters" id="bookChapters"></div>
+  </section>
+</section>
+<section class="page daily" aria-labelledby="dayHeading">
+  <header class="day-head">
+    <div class="day-top"><span class="eyebrow">DAGBÓKIN MÍN</span><span class="day-top-actions"><button class="pill" id="weekOpen" type="button">Vikan</button><button class="pill" id="today" type="button">Í dag</button></span></div>
+    <div class="date-row"><button class="round" type="button" id="prev" aria-label="Fyrri dagur">‹</button><h2 id="dayHeading"></h2><button class="round" type="button" id="next" aria-label="Næsti dagur">›</button></div>
+    <label class="date-picker">Velja dag <input id="date" type="date" aria-label="Velja dag"></label>
+  </header>
+  <section class="day-plan" aria-labelledby="planHeading">
+    <div class="section-bar plan-header">
+      <h2 id="planHeading">Verkefni dagsins</h2>
+      <div class="plan-actions">
+        <button class="pill compact-add text-add" id="calendarButton" type="button" hidden>Tengja dagatal</button>
+        <button class="pill compact-add text-add" id="todoAdd" type="button" aria-controls="todoForm" aria-expanded="false">+ Bæta við</button>
+      </div>
+    </div>
+    <section class="schedule" id="teachingSchedule" aria-labelledby="scheduleHeading" hidden>
+      <h3 id="scheduleHeading"></h3>
+      <ul id="teachingClasses"></ul>
+    </section>
+    <section class="schedule" id="calendarEvents" aria-labelledby="calendarHeading" hidden>
+      <h3 id="calendarHeading">Dagatal</h3>
+      <ul id="calendarList"></ul>
+    </section>
+    <ul class="todo-list" id="todoList"></ul>
+    <form class="todo-form" id="todoForm" hidden>
+      <div class="todo-fields">
+        <label for="todoTitle">Verkefni
+          <input id="todoTitle" maxlength="160" placeholder="T.d. Kenna Pilates" required>
+        </label>
+        <label for="todoTime">Tími (valfrjálst)
+          <input id="todoTime" maxlength="32" placeholder="T.d. 14:00–15:00">
+        </label>
+        <label class="todo-repeat" for="todoRepeat">Endurtekning
+          <select id="todoRepeat">
+            <option value="once">Eitt skipti</option>
+            <option value="weekly">Vikulega</option>
+            <option value="biweekly">Aðra hverja viku</option>
+            <option value="weekdays">Alla virka daga</option>
+            <option value="custom">Velja daga</option>
+          </select>
+        </label>
+        <fieldset class="todo-days" id="todoDays" hidden>
+          <legend>Hvaða daga?</legend>
+          <label><input type="checkbox" value="1">Mán</label><label><input type="checkbox" value="2">Þri</label><label><input type="checkbox" value="3">Mið</label><label><input type="checkbox" value="4">Fim</label><label><input type="checkbox" value="5">Fös</label><label><input type="checkbox" value="6">Lau</label><label><input type="checkbox" value="0">Sun</label>
+        </fieldset>
+        <label class="todo-until" id="todoUntilLabel" for="todoUntil" hidden>Til og með (valfrjálst)
+          <input id="todoUntil" type="date">
+        </label>
+      </div>
+      <div class="todo-actions">
+        <button class="pill primary compact-add" id="todoSubmit" type="submit">Vista</button>
+        <button class="pill" id="todoCancel" type="button">Hætta við</button>
+        <button class="pill danger" id="todoDelete" type="button" hidden>Eyða</button>
+      </div>
+    </form>
+    <div class="overlaps" id="overlaps" hidden></div>
+    <p class="save-note" id="saveNote" role="status"></p>
+    <details class="previous-entry" id="previousEntry" hidden>
+      <summary>Eldri dagbókarfærsla</summary>
+      <p id="entry"></p>
+    </details>
+  </section>
+  <section class="daily-steps" aria-labelledby="stepsHeading">
+    <div class="section-bar"><h3 id="stepsHeading">Tvö lítil skref</h3><span id="progress" class="progress-label" aria-live="polite"></span></div>
+    <div class="meter" aria-hidden="true"><span id="meterFill"></span></div>
+    <div id="steps"></div>
+  </section>
+  <section class="checkin-card" id="checkinCard" hidden>
+    <div><p class="eyebrow">SUNNUDAGS CHECK-IN</p><p class="checkin-lead" id="checkinLead">Taktu 10 mínútur og líttu yfir vikuna.</p></div>
+    <button class="pill primary compact-add" id="checkinOpen" type="button">Opna</button>
+  </section>
+  <section class="journal-entry" aria-labelledby="entryHeading">
+    <div class="section-bar"><h3 id="entryHeading">Nótur</h3><span class="progress-label" id="entrySaved" aria-live="polite"></span></div>
+    <div class="mood" id="mood" role="group" aria-label="Hvernig líður þér í dag?"></div>
+    <textarea id="entryText" rows="4" maxlength="6000" placeholder="Skrifaðu hvað sem er…"></textarea>
+  </section>
+</section>
+</main>
+<dialog id="editor" aria-labelledby="editorHeading">
+<form id="goalForm">
+<header class="section-bar"><h2 id="editorHeading"></h2><button class="round" id="cancel" type="button" aria-label="Loka">×</button></header>
+<label data-t="Markmið (eitt)">Markmið<input id="goalTitle" maxlength="80" required placeholder="T.d. Klára fyrstu drögin"></label>
+<label>Flokkur<input id="goalCategory" maxlength="28" placeholder="T.d. Skrif"></label>
+<label>Lítil skref<textarea id="goalSteps" rows="4" maxlength="1600" placeholder="Skrifa í 10 mínútur&#10;Lesa yfir eina blaðsíðu"></textarea><small>Eitt skref á hverri línu. Dagbókin velur úr þeim.</small></label>
+<label>Framvinda <span id="goalProgressValue">0%</span><input id="goalProgress" type="range" min="0" max="100" step="5" value="0"><small id="goalDoneCount"></small></label>
+<label>Mynd<input id="goalPhoto" type="file" accept="image/*"><small id="photoState"></small></label>
+<p id="formError" role="alert"></p>
+<div class="section-bar"><button class="pill danger" type="button" id="deleteGoal">Eyða</button><button class="pill primary" type="submit" id="saveGoal">Vista markmið</button></div>
+</form>
+</dialog>
+<dialog id="calendarDialog" aria-labelledby="calendarDialogHeading">
+<header class="section-bar"><h2 id="calendarDialogHeading">Dagatöl</h2><button class="round" id="calendarClose" type="button" aria-label="Loka">×</button></header>
+<p id="calendarNote"></p>
+<ul class="cal-list" id="calendarChoices"></ul>
+<button class="pill" id="calendarSettings" type="button" hidden>Opna stillingar</button>
+<label class="cal-option"><input id="showTeaching" type="checkbox"> Sýna fasta kennslutíma</label>
+</dialog>
+<dialog id="backupDialog" aria-labelledby="backupHeading">
+<header class="section-bar"><h2 id="backupHeading">Afrit</h2><button class="round" id="backupClose" type="button" aria-label="Loka">×</button></header>
+<p class="dialog-note">Allt sem þú skráir í Kafla samstillist við aðganginn þinn í Claude, svo það birtist bæði í tölvu og síma. Það er samt gott að taka afrit annað slagið.</p>
+<div class="backup-actions"><button class="pill primary" id="backupCopy" type="button">Afrita allt</button><span class="progress-label" id="backupStatus" role="status"></span></div>
+<p class="backup-last" id="backupLast"></p>
+<h3 class="dialog-sub">Endurheimta</h3>
+<p class="dialog-note">Límdu inn afrit eða veldu skrá. Það kemur í staðinn fyrir það sem er í forritinu núna.</p>
+<textarea id="backupText" rows="4" placeholder="Límdu afritið hér"></textarea>
+<label class="file-pick">Eða veldu skrá<input id="backupFile" type="file" accept=".json,.txt,application/json,text/plain"></label>
+<div class="backup-actions"><button class="pill" id="backupRestore" type="button">Endurheimta</button><span class="progress-label" id="restoreStatus" role="status"></span></div>
+<h3 class="dialog-sub">Sjálfvirk afrit</h3>
+<p class="dialog-note">Forritið geymir sjálft afrit af síðustu dögum. Þú getur farið aftur til þeirra ef eitthvað fer úrskeiðis.</p>
+<ul class="snapshot-list" id="snapshotList"></ul>
+</dialog>
+<dialog id="weekDialog" class="wide" aria-labelledby="weekHeading">
+<header class="section-bar"><button class="round" id="weekPrev" type="button" aria-label="Fyrri vika">‹</button><h2 id="weekHeading"></h2><span class="week-head-actions"><button class="round" id="weekNext" type="button" aria-label="Næsta vika">›</button><button class="round" id="weekClose" type="button" aria-label="Loka">×</button></span></header>
+<div class="week-grid" id="weekGrid"></div>
+</dialog>
+<dialog id="checkinDialog" class="wide" aria-labelledby="checkinHeading">
+<form id="checkinForm">
+<header class="section-bar"><h2 id="checkinHeading">Sunnudags check-in</h2><button class="round" id="checkinClose" type="button" aria-label="Loka">×</button></header>
+<p class="dialog-note" id="checkinRange"></p>
+<div class="week-stats" id="checkinStats"></div>
+<fieldset class="checkin-mood"><legend>Hvernig var vikan?</legend><div class="mood" id="checkinMood"></div></fieldset>
+<label>Hvað gekk vel?<textarea id="ciGood" rows="2"></textarea></label>
+<label>Hvað var erfitt?<textarea id="ciHard" rows="2"></textarea></label>
+<label>Fyrir hvað er ég þakklát?<textarea id="ciGrateful" rows="2"></textarea></label>
+<label>Þrjú atriði sem skipta mestu í næstu viku
+<input id="ciP1" maxlength="160" placeholder="1."><input id="ciP2" maxlength="160" placeholder="2."><input id="ciP3" maxlength="160" placeholder="3."></label>
+<label class="cal-option"><input id="ciAddMonday" type="checkbox"> Setja þessi þrjú atriði sem verkefni á mánudaginn</label>
+<label>Hvernig ætla ég að hugsa um mig?<textarea id="ciSelf" rows="2"></textarea></label>
+<div class="section-bar dialog-foot"><span class="progress-label" id="checkinStatus" role="status"></span><button class="pill primary" type="submit">Vista check-in</button></div>
+<details class="checkin-history" id="checkinHistory" hidden><summary>Fyrri check-in</summary><div id="checkinPast"></div></details>
+</form>
+</dialog>
+<dialog id="bookDialog" aria-labelledby="bookDialogHeading">
+<form id="bookForm">
+<header class="section-bar"><h2 id="bookDialogHeading">Bókin mín</h2><button class="round" id="bookClose" type="button" aria-label="Loka">×</button></header>
+<label>Titill<input id="bkTitle" maxlength="80"></label>
+<label>Orð núna<input id="bkWords" type="number" min="0" step="1" inputmode="numeric"></label>
+<div class="two-col"><label>Markmið, lágmark<input id="bkMin" type="number" min="0" step="1000"></label><label>Markmið, hámark<input id="bkMax" type="number" min="0" step="1000"></label></div>
+<div class="two-col"><label>Fjöldi kafla<input id="bkChapters" type="number" min="1" max="80" step="1"></label><label>Klára fyrir<input id="bkDeadline" type="date"></label></div>
+<small>Smelltu á kaflanúmerin á síðunni til að merkja þá sem búna.</small>
+<div class="section-bar dialog-foot"><span></span><button class="pill primary" type="submit">Vista</button></div>
+</form>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

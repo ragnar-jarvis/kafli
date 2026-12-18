@@ -1,0 +1,100 @@
+/* Viðbætur desember 2026 */
+.mast-actions{display:flex;align-items:center;gap:6px}
+.day-top-actions{display:flex;align-items:center;gap:6px}
+
+/* Endurtekning */
+.todo-days{grid-column:1/-1;border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px}
+.todo-days legend{font-size:.86rem;font-weight:700;margin-bottom:4px;padding:0}
+.todo-days label{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:20px;padding:4px 10px;font-weight:400;font-size:.84rem;cursor:pointer;min-height:34px}
+.todo-days label:has(input:checked){background:var(--accent);border-color:var(--accent);color:#fffaf1}
+.todo-days input{width:14px;height:14px;margin:0;accent-color:var(--accent)}
+.todo-until{grid-column:1/-1}
+.todo-fields .todo-until input{max-width:13rem;border:1px solid var(--line);border-radius:6px;padding:7px 10px;background:var(--field)}
+
+/* Árekstrar */
+.overlaps{margin:8px 0 2px;display:grid;gap:5px}
+.overlap{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem;color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--cream));border-radius:7px;padding:5px 6px 5px 10px}
+
+/* Framvinda markmiða */
+.goal-name{display:flex;flex-direction:column;gap:4px;min-width:0}
+.goal-bar{display:block;height:3px;width:min(180px,100%);background:var(--sand);border-radius:3px;overflow:hidden}
+.goal-bar span{display:block;height:100%}
+dialog input[type=range]{width:100%;accent-color:var(--accent);padding:0;border:0;background:transparent}
+#goalProgressValue{font-weight:400;color:var(--muted);margin-left:4px}
+
+/* Bókin */
+.book{margin-top:26px}
+.book-title{font:italic 1.15rem var(--serif);color:var(--accent);margin:4px 0 6px}
+.book-meter{position:relative;height:7px;background:var(--sand);border-radius:5px;margin:4px 0 6px}
+.book-meter span{display:block;height:100%;background:var(--accent);border-radius:5px;width:0;transition:width .3s}
+.book-meter i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.45}
+.book-words{font-size:.9rem}
+.book-deadline{font-size:.82rem;color:var(--muted);margin-top:1px}
+.book-sub{font-size:.78rem;color:var(--muted);margin-top:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.chapters{display:grid;grid-template-columns:repeat(var(--cols,16),minmax(0,1fr));gap:3px;margin-top:6px}
+.chapter{width:100%;aspect-ratio:1;height:auto;min-width:0;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:.62rem;padding:0;color:var(--muted);font-variant-numeric:tabular-nums}
+.chapter[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fffaf1}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.two-col label{display:block;margin-top:13px;font-weight:650}
+
+/* Dagbókarreitur */
+.journal-entry{margin-top:25px}
+.journal-entry h3{margin:0;font:italic 400 1.45rem/1.1 var(--serif)}
+.journal-entry textarea{margin-top:6px;min-height:96px;line-height:1.5}
+.mood{display:flex;gap:4px;margin-top:8px}
+.mood-btn{width:38px;height:38px;border-radius:50%;border:1px solid transparent;background:transparent;font-size:1.25rem;padding:0;filter:grayscale(.85);opacity:.6;transition:filter .15s,opacity .15s}
+.mood-btn:hover{opacity:.9}
+.mood-btn[aria-pressed=true]{filter:none;opacity:1;border-color:var(--line);background:var(--sand)}
+
+/* Check-in */
+.checkin-card{margin-top:22px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 9%,var(--cream));border:1px solid var(--line)}
+.checkin-lead{font:italic 1.12rem/1.25 var(--serif);margin-top:3px}
+.week-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:10px 0 4px}
+.week-stat{background:var(--sand);border-radius:8px;padding:7px 6px;text-align:center;display:flex;flex-direction:column}
+.week-stat strong{font:700 1.15rem var(--sans)}
+.week-stat span{font-size:.7rem;color:var(--muted)}
+.checkin-mood{border:0;padding:0;margin:13px 0 0}
+.checkin-mood legend{font-weight:650;padding:0}
+#checkinForm>label input{margin-top:5px}
+.checkin-history{margin-top:14px;font-size:.88rem}
+.checkin-history summary{cursor:pointer;color:var(--muted)}
+.past-checkin{border-top:1px solid var(--line);padding:8px 0}
+.past-checkin p{margin-top:2px;color:var(--muted);white-space:pre-wrap}
+
+/* Gluggar */
+dialog.wide{width:min(980px,calc(100% - 24px))}
+dialog#checkinDialog{width:min(620px,calc(100% - 24px))}
+dialog h2{font:italic 400 1.45rem/1.1 var(--serif)}
+.dialog-note{color:var(--muted);font-size:.86rem;line-height:1.45;margin-top:8px}
+.dialog-sub{font:italic 400 1.15rem var(--serif);margin:18px 0 0}
+.dialog-foot{margin-top:16px}
+.backup-actions{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+.backup-last{font-size:.8rem;color:var(--muted);margin-top:6px}
+.file-pick{display:block;font-size:.84rem;margin-top:8px;color:var(--muted)}
+.file-pick input{border:0;background:transparent;padding:4px 0}
+.snapshot-list{list-style:none;padding:0;margin:8px 0 0}
+.snapshot-list li{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0;font-size:.88rem}
+
+/* Vikan */
+.week-head-actions{display:flex;gap:6px}
+#weekHeading{flex:1;text-align:center}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:14px}
+.week-day{background:var(--field);border:1px solid var(--line);border-radius:9px;padding:6px;min-height:160px;min-width:0}
+.week-day.is-today{border-color:var(--accent)}
+.week-day.is-selected .week-day-head{background:var(--sand)}
+.week-day-head{display:flex;flex-direction:column;align-items:center;width:100%;border:0;background:transparent;border-radius:7px;padding:3px 0 5px}
+.week-day-head span{font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.week-day-head strong{font:italic 400 1.7rem/1 var(--serif);color:var(--accent)}
+.week-day ul{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:4px}
+.week-day li{font-size:.76rem;line-height:1.3;padding:3px 5px;border-radius:5px;background:var(--sand);overflow-wrap:anywhere;display:flex;flex-direction:column}
+.week-day li .class-time{font-size:.68rem}
+.week-day li.wk-teach{background:color-mix(in srgb,var(--accent) 14%,var(--cream))}
+.week-day li.wk-cal{background:transparent;border-left:2px solid var(--accent-light);border-radius:0}
+.week-day li.is-done span:last-child{text-decoration:line-through;color:var(--muted)}
+.week-day li.wk-empty{background:transparent;color:var(--muted);text-align:center}
+.week-foot{font-size:.72rem;color:var(--muted);margin-top:6px;text-align:center}
+@media(max-width:740px){.week-grid{grid-template-columns:1fr}.week-day{min-height:0}.week-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Áminning */
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--accent);color:#fffaf1;padding:11px 18px;border-radius:25px;box-shadow:0 10px 30px color-mix(in srgb,var(--ink) 30%,transparent);font-weight:650;font-size:.92rem;z-index:10;cursor:pointer;max-width:calc(100% - 30px)}
+dialog form>label input,dialog form>label textarea,dialog .two-col input{font-weight:400}
