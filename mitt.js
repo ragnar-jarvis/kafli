@@ -16,6 +16,7 @@
 
   // Íslenski textinn er lykillinn: [enska, danska].
   const dictionary = {
+    "Þetta lítur ekki út eins og afrit úr Kafla.": ["This doesn't look like a Kafli backup.", "Det ligner ikke en sikkerhedskopi fra Kafli."],
     // Nótur og skapið sem val (sidur.js)
     "Líðan dagsins": ["Today's mood", "Dagens humør"],
     "Hvernig þér líður í dag, með einum smelli": ["How you feel today, in one tap", "Hvordan du har det i dag, med ét tryk"],

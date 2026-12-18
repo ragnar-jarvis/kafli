@@ -404,7 +404,7 @@
     return data;
   }
   function backupText() {
-    return JSON.stringify({app:'Mitt 2027',version:1,saved:new Date().toISOString(),data:collect()});
+    return JSON.stringify({app:'Kafli 2027',version:1,saved:new Date().toISOString(),data:collect()});
   }
   function readSnapshots() {
     try {
@@ -453,7 +453,7 @@
   }
   async function restore(data, question) {
     if (!data || typeof data !== 'object' || !data['mitt-ar-journal-v1']) {
-      $('restoreStatus').textContent = t('Þetta lítur ekki út eins og afrit úr Mitt 2027.');
+      $('restoreStatus').textContent = t('Þetta lítur ekki út eins og afrit úr Kafla.');
       return;
     }
     try {JSON.parse(data['mitt-ar-journal-v1']);} catch {
@@ -511,7 +511,7 @@
     if (!text && file) text = (await file.text()).trim();
     if (!text) {$('restoreStatus').textContent = t('Límdu inn afrit eða veldu skrá fyrst.'); return;}
     let parsed;
-    try {parsed = JSON.parse(text);} catch {$('restoreStatus').textContent = t('Þetta lítur ekki út eins og afrit úr Mitt 2027.'); return;}
+    try {parsed = JSON.parse(text);} catch {$('restoreStatus').textContent = t('Þetta lítur ekki út eins og afrit úr Kafla.'); return;}
     restore(parsed?.data,t('Endurheimta afritið frá {d}? Það kemur í staðinn fyrir allt sem er í forritinu núna.',{d:parsed?.saved ? shortDate(parsed.saved.slice(0,10)) : '?'}));
   };
 
@@ -530,7 +530,7 @@
         const text = t('Eftir {n} mín: {title}',{n:until,title:item.title});
         showToast(text);
         try {
-          if (window.Notification && Notification.permission==='granted') new Notification('Mitt 2027',{body:text});
+          if (window.Notification && Notification.permission==='granted') new Notification('Kafli 2027',{body:text});
         } catch {}
       }
     }
